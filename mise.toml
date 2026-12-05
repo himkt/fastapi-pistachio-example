@@ -1,0 +1,18 @@
+[tools]
+"aqua:astral-sh/uv" = "0.13.9"
+"github:winebarrel/pistachio" = "v1.90.2"
+
+[env]
+DATABASE_URL = "postgresql://postgres:root@127.0.0.1:5432/app"
+
+[tasks.dev]
+run = "uv run uvicorn pistachio_example.main:app --reload"
+
+[tasks.db-upgrade]
+run = [
+  "uv run sqlmodel-export pistachio_example.models:SQLModel.metadata --dialect postgresql --output schema.sql",
+  "pista apply -c $DATABASE_URL --with-tx schema.sql",
+]
+
+[tasks.oneshot]
+run = "uv run fastapi-oneshot --app batches.runner:app"

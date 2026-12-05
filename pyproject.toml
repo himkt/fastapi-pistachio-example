@@ -1,0 +1,18 @@
+[project]
+name = "pistachio-example"
+version = "0.1.0"
+description = "FastAPI + SQLModel example whose database schema is managed declaratively with pistachio"
+readme = "README.md"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "fastapi==0.165.0",
+    "fastapi-oneshot==0.1.0",
+    "psycopg[binary]>=3.3.4",
+    "sqlmodel~=0.0.48",
+    "sqlmodel-export==0.1.0",
+    "uvicorn~=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
